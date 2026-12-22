@@ -1,0 +1,16 @@
+{
+  "packs": ["core", "design"],
+  "checks": {
+    "fast": ["npm run typecheck"],
+    "full": [
+      {"name": "brand sweep", "run": "node scripts/rebrand-operating-layer.mjs"},
+      {"name": "typecheck", "run": "npm run typecheck"},
+      {"name": "tests", "run": "npm run test:cloudflare"},
+      {"name": "build", "run": "npm run build"},
+      {"name": "staging build", "run": "npm run build:staging"}
+    ]
+  },
+  "guard": {
+    "ask": ["^npm run (cf:bootstrap|db:migrate:staging)\\b"]
+  }
+}
